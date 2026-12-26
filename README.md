@@ -23,11 +23,12 @@ Experimental **2D Projected Entangled Pair States (PEPS)** simulator prototype i
 
 - **5-Indexed Site Tensors (`include/peps.hpp`, `src/peps.cpp`):** Represents each lattice site with physical index $d=2$ and four virtual bond dimensions (`u`, `r`, `d`, `l`), paired with per-bond environment weights ($\lambda$).
 - **Simple Update Step:** Forms the two-site bond-weighted tensor on horizontal bonds `(r, c) -- (r, c+1)` with a diagonal ZZ phase, computes thin SVD via `Eigen::JacobiSVD`, tracks relative truncation error, and normalizes updated bond weights.
-- **Exact $2\times 2$ Invariant Verifier:** Contracts the small lattice directly to audit $\langle\psi|\psi\rangle$ and local expectation values $\langle Z_{r,c}\rangle$.
+- **Exact $2\times 2$ Invariant Verifier:** Contracts the small lattice directly to audit $\langle\psi\vert{}\psi\rangle$ and local expectation values $\langle Z_{r,c}\rangle$.
 - **Benchmark & Plotting Pipeline (`src/main.cpp`, `scripts/plot_peps.py`):** Sweeps `d_max` in `{1, 2, 4}`, writes `results/peps_2x2_scan.csv`, and renders `results/peps_truncation_scan.png`.
 
 ## Repository Layout
 
+```text
 peps-ising-cpp/
 ├── include/
 │   └── peps.hpp                      # SiteTensor, BondWeights & LatticePEPS API
@@ -39,14 +40,17 @@ peps-ising-cpp/
 └── results/
     ├── peps_2x2_scan.csv             # Benchmark table across d_max values
     └── peps_truncation_scan.png      # 2-panel error & runtime figure
+```
 
 ## Build & Reproduction
 
 Place the header-only `Eigen/` directory under `third_party/Eigen/` (ignored by Git; verify `third_party/Eigen/Dense` exists).
 
+```powershell
 g++ -O3 -std=c++17 -Iinclude -Ithird_party src/main.cpp src/peps.cpp -o peps_sim.exe
 if ($LASTEXITCODE -eq 0) { .\peps_sim.exe }
 python scripts/plot_peps.py
+```
 
 ## Scope & Limitations
 
